@@ -442,6 +442,18 @@ export const pages = {
     security: "Security",
     compliance: "Compliance",
     legalRequest: "Legal request",
+    ethics: {
+      kicker: "Integrity program",
+      title: "Code of Ethics and Integrity",
+      lede: "What we expect from everyone who works with us or speaks on our behalf. Signed by our founder and in force from publication. We review it at least once a year.",
+      meta: "Version {{version}} · {{date}} · {{pages}} pages · PDF {{size}}",
+      download: "Download PDF",
+      signed: "Signed by the founder",
+      otherLanguages: "Other languages",
+      reportTitle: "Integrity channel",
+      reportLede:
+        "Raise a concern about conduct that may breach this code. Reports can be named or anonymous, are handled in confidence, and never lead to retaliation.",
+    },
   },
   compliance: {
     metaTitle: "Compliance & Security Controls",
@@ -505,6 +517,7 @@ export const pages = {
       "Our legal and security engineering team in São Paulo provides custom vendor questionnaires, SOC 2 alignment mappings, Data Processing Addenda, and architectural reviews for enterprise partners.",
     requestPack: "Request security pack",
     privacyPolicy: "Privacy policy",
+    ethicsCode: "Code of Ethics",
   },
   root: {
     description:

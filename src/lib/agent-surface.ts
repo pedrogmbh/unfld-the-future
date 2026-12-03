@@ -20,7 +20,6 @@ const MACHINE_FILES: Record<
 function isDocumentPath(pathname: string): boolean {
   const path = pathname || "/";
   return (
-    !path.startsWith("/__grok/") &&
     !path.startsWith("/@") &&
     !path.startsWith("/node_modules") &&
     !/\.[a-z0-9]+$/i.test(path)

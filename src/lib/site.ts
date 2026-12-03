@@ -18,6 +18,7 @@ export const SITE = {
   aup: "aup@unfld.com.br",
   brand: "brand@unfld.com.br",
   dpo: "dpo@unfld.com.br",
+  integrity: "integridade@unfld.com.br",
   phone: "(43) 3422-8348",
   phoneHref: "+554334228348",
   whatsapp: "(53) 99995-4138",
@@ -366,6 +367,70 @@ export const footer = {
     { label: "Brand", to: "/legal/brand-guidelines" },
   ],
 } as const;
+
+export type EthicsCodeFile = {
+  /** BCP 47 tag of the document itself, used for `hreflang`. */
+  lang: "pt-BR" | "en-US" | "es-AR" | "fr-FR";
+  href: string;
+  /** Saved filename, kept in the document's own language. */
+  filename: string;
+  /** Language name written in that language. */
+  native: string;
+  pages: number;
+  bytes: number;
+};
+
+/** Signed Code of Ethics and Integrity. One PDF per language, served from public/legal. */
+export const ethicsCode = {
+  version: "1.0",
+  published: "2026-12-03",
+  files: {
+    "pt-BR": {
+      lang: "pt-BR",
+      href: "/legal/unfld-code-of-ethics-pt-BR.pdf",
+      filename: "UNFLD - Código de Ética e Integridade v1.0.pdf",
+      native: "Português",
+      pages: 22,
+      bytes: 3855656,
+    },
+    "en-US": {
+      lang: "en-US",
+      href: "/legal/unfld-code-of-ethics-en-US.pdf",
+      filename: "UNFLD - Code of Ethics and Integrity v1.0.pdf",
+      native: "English",
+      pages: 20,
+      bytes: 3853854,
+    },
+    "es-AR": {
+      lang: "es-AR",
+      href: "/legal/unfld-code-of-ethics-es-AR.pdf",
+      filename: "UNFLD - Código de Ética e Integridad v1.0.pdf",
+      native: "Español",
+      pages: 22,
+      bytes: 3855436,
+    },
+    "fr-FR": {
+      lang: "fr-FR",
+      href: "/legal/unfld-code-of-ethics-fr-FR.pdf",
+      filename: "UNFLD - Code d’éthique et d’intégrité v1.0.pdf",
+      native: "Français",
+      pages: 23,
+      bytes: 967359,
+    },
+  } satisfies Record<string, EthicsCodeFile>,
+} as const;
+
+/** The signed PDF for a site locale. Locales without a translation get English. */
+export function ethicsCodeFor(locale: string): EthicsCodeFile {
+  const files: Record<string, EthicsCodeFile> = ethicsCode.files;
+  return files[locale] ?? ethicsCode.files["en-US"];
+}
+
+/** Every signed PDF, the locale's own first. */
+export function ethicsCodeFiles(locale: string): EthicsCodeFile[] {
+  const primary = ethicsCodeFor(locale);
+  return [primary, ...Object.values(ethicsCode.files).filter((f) => f !== primary)];
+}
 
 /** Footer legal-bar chip. Kept off `footer` so machinePages() still iterates link arrays. */
 export const systemsStatus = {

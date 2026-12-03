@@ -119,8 +119,8 @@ are proper nouns. Company-owned products are Dialogus Psicossocial, Oluart, Unif
 Keep navigation and company data in `src/lib/site.ts` and localized copy in the
 four message bundles. Brand guidance is translated in all four locales.
 
-Preserve `getRouter()`, `PreviewHostBridge`, `grokPwaPlugin()`, the existing
-header/footer, auth-off configuration and static product architecture. Keep
+Preserve `getRouter()`, the existing header/footer, the absence of auth and the
+static product architecture. Keep
 `npm run dev` on port 8080.
 
 Validate typechecking, localization, the production build, and existing tests.

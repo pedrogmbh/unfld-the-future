@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { EthicsCode } from "@/components/site/ethics-code";
 import { PageHero } from "@/components/site/page-hero";
 import { Section } from "@/components/site/section";
 import { buildPageHead } from "@/lib/meta";
@@ -31,6 +32,7 @@ function LegalIndex() {
         title={p.title}
         lede={p.lede}
       />
+      <EthicsCode />
       <Section className="pb-24 sm:pb-32">
         <div className="grid gap-12 md:grid-cols-2">
           <div>

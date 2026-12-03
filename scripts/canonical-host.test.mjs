@@ -69,16 +69,11 @@ test("forwarded alias wins over rewritten Vercel Host", () => {
   );
 });
 
-test("local, preview, and grok hosts are left alone", () => {
+test("local and preview hosts are left alone", () => {
   const cases = [
     ["http://localhost:8080/compliance", { host: "localhost:8080" }],
     ["http://127.0.0.1:8081/", { host: "127.0.0.1:8081" }],
     ["https://app.vercel.app/compliance", { host: "app.vercel.app" }],
-    [
-      "https://guest.grok-sandbox.com/compliance",
-      { host: "guest.grok-sandbox.com" },
-    ],
-    ["https://wild-race.grok.me/", { host: "wild-race.grok.me" }],
   ];
   for (const [url, opts] of cases) {
     assert.equal(canonicalRedirectLocation(request(url, opts)), null, url);

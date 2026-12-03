@@ -514,7 +514,18 @@
       "brand": "Charte de marque UNFLD",
       "security": "Sécurité",
       "compliance": "Conformité",
-      "legalRequest": "Demande juridique"
+      "legalRequest": "Demande juridique",
+      "ethics": {
+        "kicker": "Programme d’intégrité",
+        "title": "Code d’éthique et d’intégrité",
+        "lede": "Ce que nous attendons de toute personne qui travaille avec nous ou s’exprime en notre nom. Signé par notre fondateur et en vigueur dès sa publication. Nous le révisons au moins une fois par an.",
+        "meta": "Version {{version}} · {{date}} · {{pages}} pages · PDF {{size}}",
+        "download": "Télécharger le PDF",
+        "signed": "Signé par le fondateur",
+        "otherLanguages": "Autres langues",
+        "reportTitle": "Canal d’intégrité",
+        "reportLede": "Signalez une conduite susceptible d’enfreindre ce code. Les signalements peuvent être nominatifs ou anonymes, sont traités en toute confidentialité et n’entraînent jamais de représailles."
+      }
     },
     "compliance": {
       "metaTitle": "Contrôles de conformité et de sécurité",
@@ -568,7 +579,8 @@
       "closeTitle": "Besoin d’une évaluation des risques prestataires ou d’une annexe de sécurité sur mesure ?",
       "closeLede": "Notre équipe juridique et d’ingénierie de sécurité à São Paulo fournit des questionnaires prestataires sur mesure, des correspondances d’alignement SOC 2, des avenants de traitement des données et des revues d’architecture pour les partenaires entreprise.",
       "requestPack": "Demander le dossier de sécurité",
-      "privacyPolicy": "Politique de confidentialité"
+      "privacyPolicy": "Politique de confidentialité",
+      "ethicsCode": "Code d’éthique"
     },
     "root": {
       "description": "UNFLD est le nom commercial d’UNFOLDING THE FUTURE. Une maison logicielle de São Paulo qui livre aussi ses propres produits numériques."

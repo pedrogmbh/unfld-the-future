@@ -35,7 +35,7 @@ Default branch: `main`.
 
 Do **not** migrate to Next.js, Framer, or another CSS framework.
 
-Auth **off**. Database **off**. No `@/lib/db` in app routes, no login
+No auth layer. Database **off**. No `@/lib/db` in app routes, no login
 pages, no migrations for product data. Site copy is static in
 `src/lib/site.ts`.
 
@@ -52,8 +52,6 @@ npm run preview      # production build on 127.0.0.1:8081
 ```
 
 Always start via `npm run dev`, never `vite` / `npx vite` directly.
-Keep [`startup.sh`](./startup.sh) in sync with the dev command; it must
-stay at `/workspace/startup.sh`, bind `0.0.0.0:8080`, and be idempotent.
 
 Do not ask the user to run commands, open localhost, or QA in a terminal.
 Verify yourself.
@@ -66,7 +64,6 @@ Verify yourself.
 src/styles.css                 tokens, grain, code-stage
 src/lib/site.ts                copy, nav, products, plans, offices
 src/lib/highlight.tsx          syntax highlighter (code only)
-src/lib/og/site.json           share-card identity { title: "UNFLD", card: "custom" }
 src/components/site/           chrome + primitives (reuse these)
 src/routes/                    file routes
 src/routes/__root.tsx          fonts, grain, Header, Footer
@@ -74,6 +71,7 @@ src/router.tsx                 getRouter() + NotFound
 public/images/                 cinematic stills
 public/favicon.svg             open hive cell
 public/og.jpg                  OG image
+public/manifest.webmanifest    PWA manifest (icons in public/icons, apple-touch-icon.png)
 DESIGN.md                      visual / motion / type contract
 ```
 
@@ -156,19 +154,17 @@ UI. CTAs: “Our products”, “Contact Sales”, “Open product”.
 
 ## Hard rules
 
-1. **Do not** put `og:*` / `twitter:card` in `__root.tsx`.
-2. **Keep** `grokPwaPlugin()`, `public/__grok/`, `server/middleware/grok-pwa.ts`,
-   and `<PreviewHostBridge />`. Do not hide the Grok/Remix pill.
-3. **Keep** `export function getRouter()` in `src/router.tsx` and
+1. **Do not** put `og:*` / `twitter:card` in `__root.tsx`. Each page sets
+   its own through `buildPageHead` / `buildPostHead`.
+2. **Keep** `export function getRouter()` in `src/router.tsx` and
    `defaultErrorComponent` (leave `error.message` visible).
-4. **Do not** delete `startup.sh` or bind loopback-only for the preview.
-5. **Do not** read `footer.*` at **module top-level** in `header.tsx`
+3. **Do not** read `footer.*` at **module top-level** in `header.tsx`
    (SSR circular chunk). Call `navMenus()` inside the component.
-6. **Do not** create `.env` files. **Do not** add auth routes unless
-   the user names accounts / sign-in / per-user data.
-7. Mobile (~390px): no horizontal overflow; `w-full min-w-0` on nested
+4. **Do not** create `.env` files. **Do not** add auth unless the user
+   names accounts / sign-in / per-user data.
+5. Mobile (~390px): no horizontal overflow; `w-full min-w-0` on nested
    flex/grid children that contain code.
-8. Never stop at HTTP 200. Confirm the page actually renders (desktop +
+6. Never stop at HTTP 200. Confirm the page actually renders (desktop +
    mobile), console clean. After source changes, rebuild before trusting
    `npm run preview` — a running preview serves the previous build.
 
@@ -239,7 +235,7 @@ PNG OG images must be 1200×630.
 - Don’t replace `motion` with CSS-only page enters “to simplify”.
 - Don’t ship un-highlighted `<pre>` blocks.
 - Don’t add a second header/footer.
-- Don’t commit `node_modules`, `.vercel`, `.grok`, `screenshots/`,
+- Don’t commit `node_modules`, `.vercel`, `screenshots/`,
   `attachments/`, or secrets.
 
 When unsure, copy `/` and check `DESIGN.md`.

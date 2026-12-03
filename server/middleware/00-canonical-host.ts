@@ -1,9 +1,9 @@
 /**
  * Send production aliases (unfld.dev, apex unfld.com.br, …) to the canonical
- * host. Path and query are preserved. Local, Vercel preview, and Grok hosts
- * are left alone so live-preview and `npm run dev` keep working.
+ * host. Path and query are preserved. Local and Vercel preview hosts are left
+ * alone so preview deploys and `npm run dev` keep working.
  *
- * Filename prefix keeps this ahead of agent-surface / grok-pwa so those
+ * Filename prefix keeps this ahead of locale / agent-surface so those
  * handlers never answer on a non-canonical host.
  */
 import { canonicalHostRedirect } from "../../src/lib/canonical-host";

@@ -514,7 +514,18 @@
       "brand": "Diretrizes de Marca UNFLD",
       "security": "Segurança",
       "compliance": "Conformidade",
-      "legalRequest": "Solicitação jurídica"
+      "legalRequest": "Solicitação jurídica",
+      "ethics": {
+        "kicker": "Programa de integridade",
+        "title": "Código de Ética e Integridade",
+        "lede": "O que esperamos de quem trabalha conosco ou fala em nosso nome. Assinado pelo nosso fundador e em vigor desde a publicação. Revisamos o código ao menos uma vez por ano.",
+        "meta": "Versão {{version}} · {{date}} · {{pages}} páginas · PDF {{size}}",
+        "download": "Baixar PDF",
+        "signed": "Assinado pelo fundador",
+        "otherLanguages": "Outros idiomas",
+        "reportTitle": "Canal de integridade",
+        "reportLede": "Relate condutas que possam violar este código. Os relatos podem ser identificados ou anônimos, são tratados com sigilo e nunca geram retaliação."
+      }
     },
     "compliance": {
       "metaTitle": "Conformidade e controles de segurança",
@@ -568,7 +579,8 @@
       "closeTitle": "Precisa de uma avaliação de risco de fornecedor ou de um anexo de segurança sob medida?",
       "closeLede": "Nossa equipe jurídica e de engenharia de segurança em São Paulo fornece questionários de fornecedor sob medida, mapeamentos de alinhamento a SOC 2, Aditivos de Processamento de Dados e revisões de arquitetura para parceiros empresariais.",
       "requestPack": "Solicitar pacote de segurança",
-      "privacyPolicy": "Política de privacidade"
+      "privacyPolicy": "Política de privacidade",
+      "ethicsCode": "Código de Ética"
     },
     "root": {
       "description": "UNFLD é o nome fantasia de UNFOLDING THE FUTURE. Uma casa de software em São Paulo que também entrega os seus próprios produtos digitais."

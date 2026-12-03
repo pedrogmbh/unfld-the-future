@@ -14,7 +14,7 @@ import {
   type ComplianceCategory,
   type ResolvedChapter,
 } from "@/lib/compliance";
-import { SITE } from "@/lib/site";
+import { SITE, ethicsCodeFor } from "@/lib/site";
 import { buildPageHead } from "@/lib/meta";
 import { cn } from "@/lib/utils";
 import { interpolate } from "@/lib/i18n/interpolate";
@@ -887,8 +887,10 @@ function Lifecycle() {
 /* ---------------------------------------------------------------- closing */
 
 function Closing() {
+  const locale = useLocale();
   const { pages } = useMessages();
   const p = pages.compliance;
+  const ethics = ethicsCodeFor(locale);
   return (
     <Section className="pb-24 sm:pb-32">
       <Reveal>
@@ -910,6 +912,15 @@ function Closing() {
               <BtnLink to="/contact">{p.requestPack}</BtnLink>
               <BtnLink to="/legal/privacy-policy" variant="secondary">
                 {p.privacyPolicy}
+              </BtnLink>
+              <BtnLink
+                href={ethics.href}
+                download={ethics.filename}
+                hrefLang={ethics.lang}
+                type="application/pdf"
+                variant="secondary"
+              >
+                {p.ethicsCode}
               </BtnLink>
             </div>
           </div>

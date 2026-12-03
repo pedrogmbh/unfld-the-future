@@ -1,6 +1,4 @@
 import { createRootRouteWithContext, HeadContent, Outlet, retainSearchParams, Scripts } from "@tanstack/react-router";
-import { AuthProvider } from "@/lib/auth/provider";
-import { PreviewHostBridge } from "@/components/preview-host-bridge";
 import { Header } from "@/components/site/header";
 import { Footer } from "@/components/site/footer";
 import appCss from "../styles.css?url";
@@ -71,8 +69,8 @@ export const Route = createRootRouteWithContext<RouterContext>()({
           href: "/fonts/SourceSans3-Regular.woff2",
           crossOrigin: "anonymous",
         },
-        { rel: "manifest", href: "/__grok/manifest.webmanifest" },
-        { rel: "apple-touch-icon", href: "/__grok/icon-180.png" },
+        { rel: "manifest", href: "/manifest.webmanifest" },
+        { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
       ],
     };
   },
@@ -87,14 +85,11 @@ function Root() {
         <HeadContent />
       </head>
       <body className="bg-bg text-fg">
-        <PreviewHostBridge />
         <div className="grain" aria-hidden="true" />
         <LocaleProvider key={locale} initialLocale={locale}>
-          <AuthProvider>
-            <Header />
-            <Outlet />
-            <Footer />
-          </AuthProvider>
+          <Header />
+          <Outlet />
+          <Footer />
         </LocaleProvider>
         <Scripts />
       </body>

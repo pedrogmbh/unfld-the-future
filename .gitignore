@@ -14,17 +14,10 @@ dist/
 .project_id
 .node_modules.lock
 
-# sandbox / platform (not part of the UNFLD site)
-.grok/
-startup.sh
+# local artifacts (not part of the UNFLD site)
 artifacts/
 attachments/
 screenshots/
-public/__grok/*
-!public/__grok/icon-180.png
-!public/__grok/install/
-public/__grok/install/*
-!public/__grok/install/styles.css
 public/design.md
 
 # os / editor
